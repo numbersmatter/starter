@@ -2,6 +2,7 @@ import { clientEntry, css, on } from "remix/component";
 import type { Handle } from "remix/component";
 
 import { routes } from "../../../../routes.ts";
+import { buttonPrimary, card, formStyle } from "../../../../ui/primitives.tsx";
 
 interface Album {
   artist: string;
@@ -23,19 +24,14 @@ export const AlbumEditForm = clientEntry(
           action={routes.albums.edit.action.href({ albumId: album.id })}
           method="post"
           mix={[
-            css({
-            display: "grid",
-            gap: "0.75rem",
-            maxWidth: "fit-content",
-            "& input": {
-              marginLeft: "0.5rem",
-            },
-          }),
-          on("submit", ()=>{
-            pending = true;
-            handle.update();
-          })
-        ]}
+            card,
+            formStyle,
+            css({ maxWidth: "36rem" }),
+            on("submit", () => {
+              pending = true;
+              handle.update();
+            }),
+          ]}
         >
           <label>
             Title
@@ -50,7 +46,7 @@ export const AlbumEditForm = clientEntry(
             <input name="year" defaultValue={album.year} required type="number" />
           </label>
            {/* ... */}
-          <button disabled={pending} type="submit">
+          <button disabled={pending} type="submit" mix={[buttonPrimary, css({ justifySelf: "start" })]}>
             {pending ? "Saving…" : "Save album"}
           </button>
         </form>

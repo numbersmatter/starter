@@ -3,6 +3,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { css } from 'remix/component'
 
 import { Document } from './document.tsx'
+import { color } from '../ui/theme.ts'
 import { PromptButton } from './public/prompt-button.tsx'
 
 const FONT_STACK =
@@ -13,21 +14,13 @@ export function HomePage() {
     <Document head={<HomeHead />}>
       <main
         mix={css({
-          // Light-mode design tokens (default).
-          '--surface-0': '#dee2e6',
-          '--surface-3': '#f0f4f7',
-          '--surface-4': '#f7fbff',
-          '--text-primary': '#313539',
-          '--text-tertiary': '#94989c',
-          '--brand-blue': '#2dacf9',
-          // Dark-mode overrides.
-          '@media (prefers-color-scheme: dark)': {
-            '--surface-0': '#1e2226',
-            '--surface-3': '#313539',
-            '--surface-4': '#363a3e',
-            '--text-primary': '#dee2e6',
-            '--text-tertiary': '#94989c',
-          },
+          // Home-specific names alias the shared theme tokens.
+          '--surface-0': color.bg,
+          '--surface-3': color.surfaceMuted,
+          '--surface-4': color.surface,
+          '--text-primary': color.text,
+          '--text-tertiary': color.textMuted,
+          '--brand-blue': color.primary,
           '& *, & *::before, & *::after': { boxSizing: 'border-box' },
           margin: 0,
           padding: '48px 24px',

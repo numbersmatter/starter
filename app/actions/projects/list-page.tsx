@@ -2,6 +2,9 @@ import type { Handle } from "remix/component";
 import { css } from "remix/component";
 
 import type { Project } from "../../data/tables.ts";
+import { AppLayout } from "../../ui/app-layout.tsx";
+import { Badge, PageHeader, buttonPrimary, card, link } from "../../ui/primitives.tsx";
+import { color } from "../../ui/theme.ts";
 import { Document } from "../document.tsx";
 import { routes } from "../../routes.ts";
 
@@ -10,28 +13,46 @@ export function ProjectListPage(handle: Handle<{ projects: Project[] }>) {
     let { projects } = handle.props;
     return (
       <Document title="Projects">
-        <main
-          mix={css({ maxWidth: "44rem", margin: "0 auto", padding: "4rem 1.5rem" })}
-        >
-          <h1>Projects</h1>
-          <p>
-            <a href={routes.projects.new.index.href()}>New project</a>
-          </p>
+        <AppLayout>
+          <PageHeader
+            title="Projects"
+            description="Everything your team is working on."
+            actions={
+              <a href={routes.projects.new.index.href()} mix={buttonPrimary}>
+                New project
+              </a>
+            }
+          />
           {projects.length === 0 ? (
-            <p>No projects yet.</p>
+            <div mix={[card, css({ padding: "3rem 1.5rem", textAlign: "center", color: color.textMuted })]}>
+              <p mix={css({ margin: "0 0 1rem" })}>No projects yet.</p>
+              <a href={routes.projects.new.index.href()} mix={link}>
+                Create your first project
+              </a>
+            </div>
           ) : (
-            <ul>
+            <ul mix={[card, css({ listStyle: "none", margin: 0, padding: 0 })]}>
               {projects.map((project) => (
-                <li key={project.id}>
-                  <a href={routes.projects.show.href({ projectId: project.id })}>
+                <li
+                  key={project.id}
+                  mix={css({
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "1rem",
+                    padding: "1rem 1.5rem",
+                    "&:not(:first-child)": { borderTop: `1px solid ${color.border}` },
+                  })}
+                >
+                  <a href={routes.projects.show.href({ projectId: project.id })} mix={link}>
                     {project.name}
-                  </a>{" "}
-                  <small>({project.status})</small>
+                  </a>
+                  <Badge status={project.status} />
                 </li>
               ))}
             </ul>
           )}
-        </main>
+        </AppLayout>
       </Document>
     );
   };

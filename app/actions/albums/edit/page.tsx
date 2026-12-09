@@ -2,6 +2,8 @@ import { css } from "remix/component";
 import type { Handle } from "remix/component";
 
 import { AlbumEditForm } from "./public/album-edit-form.tsx";
+import { AppLayout } from "../../../ui/app-layout.tsx";
+import { PageHeader } from "../../../ui/primitives.tsx";
 import { Document } from "../../document.tsx";
 import type { Album } from "../data.ts";
 
@@ -11,10 +13,10 @@ export function AlbumEditPage(handle: Handle<{ album: Album }>) {
 
     return (
       <Document title={`Edit ${album.title} — Albums`}>
-        <main mix={css({ padding: "1rem" })}>
-          <h1>Edit {album.title}</h1>
+        <AppLayout>
+          <PageHeader title={`Edit ${album.title}`} />
           <AlbumEditForm album={ album } />
-        </main>
+        </AppLayout>
       </Document>
     );
   };

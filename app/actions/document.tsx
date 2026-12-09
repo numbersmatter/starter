@@ -4,6 +4,7 @@ import { ImportMap } from 'remix/component/server'
 
 import { scriptEntry } from '../assets.ts'
 
+
 export interface DocumentProps {
   children?: RemixNode
   head?: RemixNode
@@ -18,7 +19,7 @@ export function Document(handle: Handle<DocumentProps>) {
     let { href, importMap, preloads } = scriptEntry
 
     return (
-      <html lang="en">
+      <html  mix={htmlStyle} lang="en">
         <head>
           <meta charSet="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,11 +33,23 @@ export function Document(handle: Handle<DocumentProps>) {
           ))}
           <script type="module" src={href}></script>
         </head>
-        <body mix={css({ margin: 0 })}>{children}</body>
+        <body mix={bodyStyle}>{children}</body>
       </html>
     )
   }
 }
+const htmlStyle = css({
+  background: '#111827',
+})
+
+const bodyStyle = css({
+  margin: 0,
+  minHeight: '100vh',
+  background: '#111827',
+  color: '#ffffff',
+  fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+  WebkitFontSmoothing: 'antialiased',
+})
 
 function readAppDisplayName(value: string): string {
   return value.startsWith('%%') ? 'Remix App' : decodeURIComponent(value)

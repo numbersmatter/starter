@@ -1,6 +1,7 @@
 import type { Handle } from "remix/component";
 import { css } from "remix/component";
 
+import { buttonPrimary, card, formStyle } from "../../ui/primitives.tsx";
 import { projectStatuses } from "../../data/tables.ts";
 
 export type ProjectFormValues = {
@@ -17,7 +18,7 @@ export function ProjectForm(
     return (
       <form
         method="post"
-        mix={css({ display: "grid", gap: "1rem", maxWidth: "32rem" })}
+        mix={[card, formStyle, css({ maxWidth: "36rem" })]}
       >
         {error ? <p role="alert">{error}</p> : null}
         <label>
@@ -38,7 +39,7 @@ export function ProjectForm(
             ))}
           </select>
         </label>
-        <button type="submit">{submitLabel}</button>
+        <button type="submit" mix={[buttonPrimary, css({ justifySelf: "start" })]}>{submitLabel}</button>
       </form>
     );
   };

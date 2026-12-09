@@ -1,6 +1,8 @@
 import type { Handle } from "remix/component";
 import { css } from "remix/component";
 
+import { AppLayout } from "../../../ui/app-layout.tsx";
+import { PageHeader } from "../../../ui/primitives.tsx";
 import { Document } from "../../document.tsx";
 import { routes } from "../../../routes.ts";
 import { ProjectForm, type ProjectFormValues } from "../form.tsx";
@@ -10,13 +12,10 @@ export function ProjectNewPage(handle: Handle<{ values: ProjectFormValues; error
     let { values, error } = handle.props;
     return (
       <Document title="New project">
-        <main mix={css({ maxWidth: "44rem", margin: "0 auto", padding: "4rem 1.5rem" })}>
-          <p>
-            <a href={routes.projects.index.href()}>&larr; All projects</a>
-          </p>
-          <h1>New project</h1>
+        <AppLayout>
+          <PageHeader title="New project" back={{ href: routes.projects.index.href(), label: "All projects" }} />
           <ProjectForm values={values} submitLabel="Create project" error={error} />
-        </main>
+        </AppLayout>
       </Document>
     );
   };

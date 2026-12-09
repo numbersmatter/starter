@@ -77,7 +77,7 @@ describe('projects', () => {
     let page = await router.fetch(new URL(location, origin))
     let html = await page.text()
     assert.match(html, /After edit/)
-    assert.match(html, /Status: done/)
+    assert.match(html, />done</)
   })
 
   it('rejects invalid edit input and missing projects', async () => {

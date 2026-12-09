@@ -14,4 +14,7 @@ export const routes = route({
     show: get('/albums/:albumId'),
     edit: form('/albums/:albumId/edit')
   },
+  landing: {
+    index: get('/landing'),
+  }
 })
