@@ -83,7 +83,7 @@ const overlay = css({
 const backdrop = css({
   position: 'fixed',
   inset: 0,
-  background: color.overlay,
+  background: 'rgba(0, 0, 0, 0.6)',
   transition: 'opacity 300ms linear',
 })
 
@@ -93,6 +93,7 @@ const drawer = css({
   maxWidth: '20rem',
   marginRight: '4rem',
   transition: 'transform 300ms ease-in-out',
+  background: '#111827',
 })
 
 const closeButton = css({
