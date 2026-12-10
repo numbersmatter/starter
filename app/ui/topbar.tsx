@@ -1,4 +1,4 @@
-import type { Handle } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
 import { css } from 'remix/component'
 
 import { BellIcon, SearchIcon } from './icons.tsx'
@@ -6,10 +6,11 @@ import { MobileSidebar } from './mobile-sidebar.tsx'
 import { UserMenu } from './user-menu.tsx'
 import { color } from './theme.ts'
 
-export function Topbar(handle: Handle<{ currentPath: string }>) {
+export function Topbar(handle: Handle<{  mobileNav: RemixNode }>) {
   return () => (
     <header mix={bar}>
-      <MobileSidebar currentPath={handle.props.currentPath} />
+      {handle.props.mobileNav}
+      {/* <MobileSidebar currentPath={handle.props.currentPath} /> */}
       <div aria-hidden="true" mix={mobileSeparator} />
       <div mix={inner}>
         <form action="/projects" method="GET" role="search" mix={searchForm}>
